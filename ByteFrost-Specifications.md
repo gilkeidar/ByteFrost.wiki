@@ -1,0 +1,1 @@
+(Under Construction - will include a table of ByteFrost's Hardware Specifications, i.e. clock speed, memory size, etc.)
