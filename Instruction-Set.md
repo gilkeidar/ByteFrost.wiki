@@ -22,5 +22,12 @@ A list of currently implemented instructions follows:
 | 2      | ALU         | Use ALU to modify values in two input registers<br>and store output in a register | `(ALU function) Rd, Rs1, Rs2` | [Rd X 00010] [Rs2 Rs1 Function select] |
 | 3      | LDR         | Load immediate value to a register | `LDR Rd, #Imm` | [Rd X 00011] [ 8-bit immediate] |
 | 4      | MOV         | Copy value in one register to another | `MOV Rd, Rs1` | [Rd X 00100] [XX Rs1 XXXX] |
-| 5      | Branch immediate | Conditionally sets program counter<br>to an immediate value | `(Branch condition) #Imm` | [Condition Opcode] [8-bit immediate] |
-| 6      | ALU immediate | Use ALU taking the value of a source<br>register and an immediate, then setting the source register to the new value
+| 5      | Branch immediate | Conditionally sets program counter<br>to an immediate value | `(Branch condition) #Imm` | [Condition 00101] [8-bit immediate] |
+| 6      | ALU immediate | Use ALU taking the value of a source<br>register and an immediate, then setting the<br>source register to the new value | `(ALU function) Rd, #Imm` | [Rd X 00110] [4-bit immediate Function select] |
+| 7      | Branch relative | Conditionally adds an immediate value to<br>the program counter and sets the program<br>counter to the new value | `(Branch condition) +/-Imm` | [Condition 00111] [8-bit immediate] |
+| 8      | OUT     | Prints value of a register to the display<br>(can print the int value as is or the ASCII character) | `OUT Rs1, A/I`| [XX A/I 01000] [XX Rs1 XXXX] |
+| 9      | LMA     | Load a value from memory at a given address to a register | `LMA Rd, #Imm` | [Rd X 01001] [8-bit immediate] |
+| A      | SMA     | Store a value in a register to memory at a given address | `SMA Rd, #Imm` | [Rd X 01010] [8-bit immediate] |
+| B      | LMR     | Load a value from memory at an address stored in a register to another register | `LMR Rd, Rs1` | [Rd X 01011] [XX Rs1 XXXX] |
+| C      | SMR     | Store a value in a register to memory at an address stored in another register | `SMR Rd, Rs1` | [Rd X 01100] [XX Rs1 XXXX] |
+| D      | OUT immediate | Prints an immediate value to the display<br>(can print the int value as is or the ASCII character) | `OUT #Imm, A/I` | [XX A/I 01101] [8-bit immediate] |
