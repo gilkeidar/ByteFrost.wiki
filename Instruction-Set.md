@@ -1,6 +1,6 @@
 The ByteFrost computer uses a RISC-inspired instruction set. Currently, it is designed to have a maximum of 32 different opcodes (hence opcodes take 5 bits in an instruction). Each instruction is composed of 2 bytes.
 
-Each instruction must specify the opcode to be used (the opcode goes in the 5 least-significant bits of the first byte of an instruction), and can specify a destination register, a maximum of two source registers, and / or an immediate. There are other variations specific to particular instructions, but these are the general constraints. To simplify hardware implementation, the instructions are structured as similar to each other as possible - for instance, the location of the destination register will always be in bits 6 and 7 of the overall instruction. 
+Each instruction must specify the opcode to be used (the opcode goes in the 5 least-significant bits of the first byte of an instruction), and can specify a destination register, a maximum of two source registers, and / or an immediate. There are other variations specific to particular instructions, but these are the general constraints. To simplify hardware implementation, the instructions are structured as similar to each other as possible - for instance, the location of the destination register (`Rd`) will always be in bits 6 and 7 of the overall instruction. 
 
 Here are two general instruction skeletons that illustrates this structure:
 
