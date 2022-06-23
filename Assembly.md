@@ -31,6 +31,14 @@ The first takes the values of `Rs1` and `Rs2` as inputs to the ALU and stores th
 | ADC | Adds values of two registers and carry | `ADC Rd, Rs1, Rs2` | `ADC Rd, #Imm`| ALU, opcode 2 or 6 (for alternate syntax)| ADC function has specified assembly instruction |
 | SBC | Subtracts value of one register from another and adds carry | `SBC Rd, Rs1, Rs2` | `SBC Rd, #Imm`| ALU, opcode 2 or 6 (for alternate syntax)| SBC function has specified assembly instruction |
 
+Finally, there are some "syntactic sugar" assembly instructions that are built on-top of existing instructions. These are listed below:
+
+| Assembly Instruction | Use | Syntax | Alternate syntax | Instruction it's based on |
+| ---                  | --- | ---    | --- | ---                       |
+| INC | Increments value of register by 1 | `INC Rd` | None | ALU immediate, opcode 6 (is equivalent to `ADD Rd, #1`) |
+| DEC | Decrements value of register by  1| `DEC Rd` | None | ALU immediate, opcode 6 (is equivalent to `SUB Rd, #1`) |
+
+
 ## Branching
 Like ALU assembly instructions, branching instruction names are overloaded to reflect absolute and relative branch instructions in the instruction set, opcodes 5 and 7, respectively. Hence the two supported parameter sequences are `(Condition) #Imm` for absolute branching and `(Condition) +/-Imm` for relative branching.
 
@@ -38,11 +46,17 @@ Absolute branching example: `BEQ #5` - this will set the current line to 5 if th
 
 Relative branching example: `BEQ -2` - this will set the current line to the current line minus 2 if the zero flag is high.
 
-> **Important Note:** Assembly instructions *do* differ here from the instruction set by that the specified immediate in assembly code is actually 1 larger than the compiled immediate. In absolute branching, the reason is that the line number in a text-editor is 1-indexed, while the program counter is 0-indexed. In relative branching, this is because after a relative branch instruction, the program counter is still incremented. So for instance, intuitively `JMP -1` should go to the previous line, but if implemented as is, this will actually keep the PC in place as the PC is incremented automatically to fetch the next instruction, so the compiled immediate will be -2 to achieve the same effect.
+> **Important Note:** Assembly instructions *do* differ here from the instruction set by that the specified immediate in assembly code is actually 1 larger than the compiled immediate. In absolute branching, the reason is that the line number in a text-editor is 1-indexed, while the program counter is 0-indexed. In relative branching, this is because the program counter always points at the next instruction. I.e. if the program counter fetched the instruction at address 0, it will already store the address 1 while the instruction that was loaded is being run. So for instance, intuitively `JMP -1` should go to the previous line, but if implemented as is, this will actually keep the PC in place as the PC already points to the next instruction. Hence the compiled machine language code will have the immediate -2 instead.
 
-| Assembly Instruction | Use | Syntax | Alternate syntax |
-| --- | --- | --- | --- |
-
+| Assembly Instruction | Use | Absolute branching syntax | Relative branching syntax |
+| ---                  | --- | ---    | --- |
+| JMP | Unconditional jump | `JMP #Imm` | `JMP +/-Imm` |
+| BMI | Branch on minus (if negative flag is high) | `BMI #Imm` | `BMI +/-Imm` |
+| BCS | Branch on carry set (if carry flag is high) | `BCS #Imm` | `BCS +/-Imm` |
+| BEQ | Branch if equal (if zero flag is high) | `BEQ #Imm` | `BEQ +/-Imm` |
+| BPL | Branch on plus (if negative flag is low) | `BPL #Imm` | `BPL +/-Imm` |
+| BCC | Branch on carry clear (if carry flag is low | `BCC #Imm` | `BCC +/-Imm` |
+| BNE | Branch if not equal (if zero flag is low) | `BNE #Imm` | `BNE +/-Imm` |
 
 ## Memory
 
