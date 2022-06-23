@@ -59,9 +59,41 @@ Relative branching example: `BEQ -2` - this will set the current line to the cur
 | BNE | Branch if not equal (if zero flag is low) | `BNE #Imm` | `BNE +/-Imm` |
 
 ## Memory
+There are multiple ways to read to / write from RAM using ByteFrost assembly. Currently these are:
+
+| Assembly Instruction | Use | Syntax | Instruction it's based on |
+| --- | --- | --- | --- |
+| LMA | Load from address to register | `LMA Rd, #Imm` | LMA, opcode 9 |
+| SMA | Store to address from register | `SMA Rs, #Imm` | SMA, opcode 10 |
+| LMR | Load from address in `Rs` to `Rd` | `LMR Rd, Rs` | LMR, opcode 11 |
+| SMR | Store from `Rd` to address in `Rs` | `SMR Rd, Rs` | SMR, opcode 12 |
+
+Examples:
+
+* `LMA R1, #5` will load the value stored in address 5 into register `R1`
+* `SMA R1, #5` will store the value in `R1` in address 5
+* `LMR R0, R1` will load the value in the address stored in `R1` into `R0`
+* `SMR R0, R1` will store the value in `R0` to address in `R1`
+
+## Display
+ByteFrost assembly includes instructions to print values to the display. The instruction name `OUT` is overloaded with two
+parameter sequences.
+
+| Assembly Instruction | Use | Syntax | Instruction it's based on |
+| --- | --- | --- | --- |
+| OUT | Prints value stored in register either as an ASCII character (with 'A' option) or as an integer (with 'I' option) | `OUT Rd, A/I` | OUT, opcode 8 |
+| OUT | Prints immediate value either as an ASCII character (with 'A' option) or as an integer (with 'I' option) | `OUT #Imm, A/I` | OUT immediate, opcode 14 |
+
+### Printing ASCII
+Using the 'A' option, the given value is printed as an ASCII character. Note that the ByteFrost display's character set is not equivalent exactly to ASCII - the character set used by ByteFrost is listed [here](Display).
+There are also some derived characters which are understood only by the display driver (Arduino Nano), such as the new-line character.
+
+## Printing Integers
+Using the 'I' option, the given value is printed as an integer. Notice that the format for this is in hexadecimal only, so the instruction `OUT #5, I` will be printed as `05` on the display.
 
 ## Miscellaneous 
-
+Miscellaneous instructions that don't fit any other category are listed below:
+ 
 | Assembly Instruction | Use | Syntax | Instruction it's based on | Differences from instruction set |
 | ---                  | --- | ---    | ---                       |---                               |
 | NOP | No operation | `NOP` | NOP, opcode 0 | No difference |
