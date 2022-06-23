@@ -5,6 +5,8 @@ Instead of interfacing with the display directly, an Arduino Nano is used to ser
 ## Character Set
 The character set of the display is somewhat similar to ASCII. However, there are major differences, such as 256 possible characters instead of the 128 in ASCII, and some repetitions of characters (courtesy of our display card). Interestingly, our 2004A model's character ROM includes a Katakana character set!
 
+The character set of the display is given by the following two tables - the first shows our added characters (added via the display card), and the second is the 2004A's character set.
+
 | Dec  | Hx  | Oct | Char |
 | ---  |---- |-----|------|
 | 0    | 0   | 000 | `0`  |
@@ -24,82 +26,6 @@ The character set of the display is somewhat similar to ASCII. However, there ar
 | 14   | E   | 016 | `E`  |
 | 15   | F   | 017 | `F`  |
 | 16   | 10  | 020 | `\n` (new-line)  |
-| 17   | 11  | 021 | Undefined  |
-| 18   | 12  | 022 | Undefined  |
-| 19   | 13  | 023 | Undefined  |
-| 20   | 14  | 024 | Undefined  |
-| 21   | 15  | 025 | Undefined  |
-| 22   | 16  | 026 | Undefined  |
-| 23   | 17  | 027 | Undefined  |
-| 24   | 18  | 030 | Undefined  |
-| 25   | 19  | 031 | Undefined  |
-| 26   | 1A  | 032 | Undefined  |
-| 27   | 1B  | 033 | Undefined  |
-| 28   | 1C  | 034 | Undefined  |
-| 29   | 1D  | 035 | Undefined  |
-| 30   | 1E  | 036 | Undefined  |
-| 31   | 1F  | 037 | Undefined  |
-| 32   | 20  | 040 | Undefined  |
-| 33   | 21  | 041 | `!`  |
-| 34   | 22  | 042 | `"`  |
-| 35   | 23  | 043 | `#`  |
-| 36   | 24  | 044 | `$`  |
-| 37   | 25  | 045 | `%`  |
-| 38   | 26  | 046 | `&`  |
-| 39   | 27  | 047 | `'`  |
-| 40   | 28  | 050 | `(`  |
-| 41   | 29  | 051 | `)`  |
-| 42   | 2A  | 052 | `*`  |
-| 43   | 2B  | 053 | `+`  |
-| 44   | 2C  | 054 | `,`  |
-| 45   | 2D  | 055 | `-`  |
-| 46   | 2E  | 056 | `.`  |
-| 47   | 2F  | 057 | `/`  |
-| 48   | 30  | 060 | `0`  |
-| 49   | 31  | 061 | `1`  |
-| 50   | 32  | 062 | `2`  |
-| 51   | 33  | 063 | `3`  |
-| 52   | 34  | 064 | `4`  |
-| 53   | 35  | 065 | `5`  |
-| 54   | 36  | 066 | `6`  |
-| 55   | 37  | 067 | `7`  |
-| 56   | 38  | 070 | `8`  |
-| 57   | 39  | 071 | `9`  |
-| 58   | 3A  | 072 | `:`  |
-| 59   | 3B  | 073 | `;`  |
-| 60   | 3C  | 074 | `<`  |
-| 61   | 3D  | 075 | `=`  |
-| 62   | 3E  | 076 | `>`  |
-| 63   | 3F  | 077 | `?`  |
-| 64   | 40  | 100 | `@`  |
-| 65   | 41  | 101 | `A`  |
-| 66   | 42  | 102 | `B`  |
-| 67   | 43  | 103 | `C`  |
-| 68   | 44  | 104 | `D`  |
-| 69   | 45  | 105 | `E`  |
-| 70   | 46  | 106 | `F`  |
-| 71   | 47  | 107 | `G`  |
-| 72   | 48  | 110 | `H`  |
-| 73   | 49  | 111 | `I`  |
-| 74   | 4A  | 112 | `J`  |
-| 75   | 4B  | 113 | `K`  |
-| 76   | 4C  | 114 | `L`  |
-| 77   | 4D  | 115 | `M`  |
-| 78   | 4E  | 116 | `N`  |
-| 79   | 4F  | 117 | `O`  |
-| 80   | 50  | 120 | `P`  |
-| 81   | 51  | 121 | `Q`  |
-| 82   | 52  | 122 | `R`  |
-| 83   | 53  | 123 | `S`  |
-| 84   | 54  | 124 | `T`  |
-| 85   | 55  | 125 | `U`  |
-| 86   | 56  | 126 | `V`  |
-| 87   | 57  | 127 | `W`  |
-| 88   | 58  | 130 | `X`  |
-| 89   | 59  | 131 | `Y`  |
-| 90   | 5A  | 132 | `Z`  |
-| 91   | 5B  | 133 | `[`  |
-| 92   | 5C  | 134 | `¥`  |
-| 93   | 5D  | 135 | `]`  |
-| 94   | 5E  | 136 | `^`  |
-| 95   | 5F  | 137 | `_`  |
+
+![2004A LCD Display Character Set](https://protostack.com.au/wp-content/uploads/HD44780_breadboard_05.jpg)
+
