@@ -85,8 +85,11 @@ parameter sequences.
 | OUT | Prints immediate value either as an ASCII character (with 'A' option) or as an integer (with 'I' option) | `OUT #Imm, A/I` | OUT immediate, opcode 14 |
 
 ### Printing ASCII
-Using the 'A' option, the given value is printed as an ASCII character. Note that the ByteFrost display's character set is not equivalent exactly to ASCII - the character set used by ByteFrost is listed [here](Display).
-There are also some derived characters which are understood only by the display driver (Arduino Nano), such as the new-line character.
+Using the 'A' option, the given value is printed as an ASCII character. Note that the ByteFrost display's character set is not equivalent exactly to ASCII - the character set used by ByteFrost is listed [here](Display). Additionally, the display's character set has undefined ranges, so we added our own characters to fill these (this is taken care of by the display card).
+
+An important difference is that the values `0` through `15` print the values `0` through `F` in hexadecimal. This means that `OUT #3, A` will print `3`.
+
+There are also some derived characters which are understood only by the display card (Arduino Nano), such as the new-line character.
 
 ## Printing Integers
 Using the 'I' option, the given value is printed as an integer. Notice that the format for this is in hexadecimal only, so the instruction `OUT #5, I` will be printed as `05` on the display.
