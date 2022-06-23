@@ -91,7 +91,7 @@ An important difference is that the values `0` through `15` print the values `0`
 
 There are also some derived characters which are understood only by the display card (Arduino Nano), such as the new-line character.
 
-## Printing Integers
+### Printing Integers
 Using the 'I' option, the given value is printed as an integer. Notice that the format for this is in hexadecimal only, so the instruction `OUT #5, I` will be printed as `05` on the display.
 
 ## Miscellaneous 
