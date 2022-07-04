@@ -4,7 +4,7 @@ Here is a general overview of the capabilities and features of the ByteFrost com
 * Built from scratch using breadboards and integrated circuits
 * RISC-inspired instruction set with a maximum of 32 opcodes (currently 14 in use), with each instruction being 2 bytes
 * Uses EEPROMs for non-volatile memory (store microcode and program code)
-* Clock controlled by a potentiometer - clock speed ranges from ?? (minimum) Hz to about 250 kHz
+* Clock controlled by a potentiometer - clock speed ranges from ?? (minimum) Hz to about 430 kHz
 * Has power-on reset
 * Buttons for halt, continue, reset, and single-step (one clock-cycle)
 * Register File comprises of 4 8-bit registers
@@ -19,7 +19,7 @@ The ByteFrost computer has a 4 row, 20 column LCD display. To simplify printing 
 
 | Stat                  | ByteFrost Capability                  |
 | ---                   | ---                                   |
-| Clock Speed           | Maximum ~250 kHz                      |
+| Clock Speed           | Maximum ~430 kHz                      |
 | Data Bus Size         | 8 bits                                |
 | Memory Address Size   | 8 bits (planned expansion to 16 bits) |
 | Program Address Size  | 8 bits (planned expansion to 16 bits) |
