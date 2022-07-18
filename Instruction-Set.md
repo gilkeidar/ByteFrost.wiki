@@ -31,3 +31,7 @@ A list of currently implemented instructions follows:
 | B      | LMR     | Load a value from memory at an address stored in a register to another register | `LMR Rd, Rs1` | [Rd X 01011] [XX Rs1 XXXX] |
 | C      | SMR     | Store a value in a register to memory at an address stored in another register | `SMR Rd, Rs1` | [Rd X 01100] [XX Rs1 XXXX] |
 | D      | OUT immediate | Prints an immediate value to the display<br>(can print the int value as is or the ASCII character) | `OUT #Imm, A/I` | [XX A/I 01101] [8-bit immediate] |
+| E      | PUSH    | Store a value in a register to the stack and increment stack pointer | `PUSH Rs1` | [XXX 01110] [XX Rs1 XXXX] |
+| F      | POP     | Decrement stack pointer and retrieve value from the stack to a register | `POP Rd`| [Rd X 01111] [XXXX XXXX] |
+| 10     | JSR     | Jump to subroutine (store next program address on the stack)         | `JSR #Imm` | [XXX 10000] [8-bit immediate] |
+| 11     | RTS     | Return from subroutine (load PC with return address on the stack)    | `RTS`      | [XXX 10001] [XXXX XXXX] |
