@@ -58,6 +58,20 @@ Relative branching example: `BEQ -2` - this will set the current line to the cur
 | BCC | Branch on carry clear (if carry flag is low | `BCC #Imm` | `BCC +/-Imm` |
 | BNE | Branch if not equal (if zero flag is low) | `BNE #Imm` | `BNE +/-Imm` |
 
+
+## Stack
+There are four instructions in the instruction set dedicated to handling stack operations: `PUSH`, `POP`, `JSR` (Jump SubRoutine), and `RTS` (ReTurn Subroutine). ByteFrost assembly makes no significant alterations to these instructions:
+
+| Assembly Instruction | Use | Syntax | Instruction it's based on |
+| --- | --- | --- | --- |
+| PUSH | Store register on the stack and increment stack pointer | `PUSH Rs1` | PUSH, opcode 14 |
+| POP  | Decrement stack pointer and load a register with value on the stack | `POP Rd` | POP, opcode 15 |
+| JSR  | Jump to subroutine at given address | `JSR #Imm` | JSR, opcode 16 |
+| RTS  | Return from subroutine to return address on the stack | `RTS` | RTS, opcode 17 |
+
+> **Important Note:** As with branching, the JSR instruction *does* differ from the instruction set as the specified immediate address in assembly is actually one larger than the compiled immediate. This is because the assembly program line numbers are 1-indexed, whereas in the binaries they are 0-indexed (the program counter begins at address 0, not 1).
+
+
 ## Memory
 There are multiple ways to read to / write from RAM using ByteFrost assembly. Currently these are:
 
@@ -74,6 +88,7 @@ Examples:
 * `SMA R1, #5` will store the value in `R1` in address 5
 * `LMR R0, R1` will load the value in the address stored in `R1` into `R0`
 * `SMR R0, R1` will store the value in `R0` to address in `R1`
+
 
 ## Display
 ByteFrost assembly includes instructions to print values to the display. The instruction name `OUT` is overloaded with two
@@ -93,6 +108,7 @@ There are also some derived characters which are understood only by the display 
 
 ### Printing Integers
 Using the 'I' option, the given value is printed as an integer. Notice that the format for this is in hexadecimal only, so the instruction `OUT #5, I` will be printed as `05` on the display.
+
 
 ## Miscellaneous 
 Miscellaneous instructions that don't fit any other category are listed below:
