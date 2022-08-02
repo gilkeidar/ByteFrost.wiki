@@ -9,7 +9,7 @@ Here is a general overview of the capabilities and features of the ByteFrost com
 * Buttons for halt, continue, reset, and single-step (one clock-cycle)
 * Register File comprises of 4 8-bit registers
 * 8-bit data bus
-* Two 8-bit address spaces, one for instruction memory (i.e. program counter address) and one for program memory (i.e. RAM)
+* Three 8-bit address spaces, one for instruction memory (i.e. program counter address), one for program memory (i.e. RAM), and one for stack memory
 * Has a 4 row, 20 column LCD display (using an Arduino Nano as a video card)
 
 ## Display
@@ -23,6 +23,7 @@ The ByteFrost computer has a 4 row, 20 column LCD display. To simplify printing 
 | Data Bus Size         | 8 bits                                |
 | Memory Address Size   | 8 bits (planned expansion to 16 bits) |
 | Program Address Size  | 8 bits (planned expansion to 16 bits) |
+| Stack Size            | 256 bytes                             |
 | Register File         | Four 8-bit Registers                  |
 | Instruction Size      | 16 bits                               |
 | Display               | 4 rows, 20 column display             |
