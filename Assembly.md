@@ -39,6 +39,7 @@ There are assembly instructions that use the ALU to update flags but which do no
 | COMP | Compares register value with another register or immediate by subtraction without saving result | `COMP Rs1, Rs2` | `COMP Rs1, #Imm` | Test and Test immediate, opcodes 12 and 13 | Yes |
 | TST  | Compares register value with 0 | `TST Rs` | None | Test immediate, opcode 13 (equivalent to `COMP Rs1, #0`) | Yes|
 
+### Other ALU instructions
 Finally, there are some "syntactic sugar" assembly instructions that are built on-top of existing instructions. These are listed below:
 
 | Assembly Instruction | Use | Syntax | Alternate syntax | Instruction it's based on | Affects Flags |
