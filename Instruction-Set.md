@@ -36,4 +36,4 @@ A list of currently implemented instructions follows:
 | 10     | JSR     | Jump to subroutine (store next program address on the stack)         | `JSR #Imm` | No | [XXX 10000] [8-bit immediate] |
 | 11     | RTS     | Return from subroutine (load PC with return address on the stack)    | `RTS`      | No | [XXX 10001] [XXXX XXXX] |
 | 12     | TEST    | Use ALU to modify values in two input registers<br>but doesn't save output<br>(used to update flags) | `COMP Rs1, Rs2` | Yes | [XXX 10010] [Rs2 Rs1 Function select] |
-| 13     | TEST immediate | Use ALU to modify values in two input registers<br>but doesn't save output<br>(used to updated flags) | `COMP Rs1, #Imm` or `TST Rs1` | Yes | [XXX 10011] [4-bit immediate Function select] |
+| 13     | TEST immediate | Use ALU to modify values in an input register and <br>immediate but doesn't save output<br>(used to updated flags) | `COMP Rs1, #Imm` or `TST Rs1` | Yes | [XXX 10011] [4-bit immediate Function select] |
