@@ -2,7 +2,7 @@ Here is a general overview of the capabilities and features of the ByteFrost com
 
 ## Features
 * Built from scratch using breadboards and integrated circuits
-* RISC-inspired instruction set with a maximum of 32 opcodes (currently 18 in use), with each instruction being 2 bytes
+* RISC-inspired instruction set with a maximum of 32 opcodes (currently 20 in use), with each instruction being 2 bytes
 * Uses EEPROMs for non-volatile memory (store microcode and program code)
 * Clock controlled by a potentiometer - clock speed ranges from ?? (minimum) Hz to about 430 kHz
 * Has power-on reset
