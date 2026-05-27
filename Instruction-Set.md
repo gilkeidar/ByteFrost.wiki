@@ -9,8 +9,8 @@ Here are two general instruction skeletons that illustrates this structure:
 | Rs2   | Rs1   | X X X X   | Rd  | X | Opcode    |
 
 | 15 14  13 12  11 10 9 8 | 7 6 | 5 | 4 3 2 1 0 |
-| ---  | --- |---| ---       |
-| 8-bit immediate  | Rd  | X | Opcode    |
+|        ---              | --- |---| ---       |
+|     8-bit immediate     | Rd  | X | Opcode    |
 
 
 A list of currently implemented instructions follows:
