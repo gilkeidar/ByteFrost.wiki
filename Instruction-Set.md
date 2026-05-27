@@ -26,14 +26,17 @@ A list of currently implemented instructions follows:
 | 6      | ALU immediate | Use ALU taking the value of a source<br>register and an immediate, then setting the<br>source register to the new value | `(ALU function) Rd, #Imm` | Yes | [Rd X 00110] [4-bit immediate Function select] |
 | 7      | Branch relative | Conditionally adds an immediate value to<br>the program counter and sets the program<br>counter to the new value | `(Branch condition) +/-Imm` | No | [Condition 00111] [8-bit immediate] |
 | 8      | OUT     | Prints value of a register to the display<br>(can print the int value as is or the ASCII character) | `OUT Rs1, A/I` | No | [XX A/I 01000] [XX Rs1 XXXX] |
-| 9      | LMA     | Load a value from memory at a given address to a register | `LMA Rd, #Imm` | No | [Rd X 01001] [8-bit immediate] |
-| A      | SMA     | Store a value in a register to memory at a given address | `SMA Rd, #Imm` | No | [Rd X 01010] [8-bit immediate] |
-| B      | LMR     | Load a value from memory at an address stored in a register to another register | `LMR Rd, Rs1` | No | [Rd X 01011] [XX Rs1 XXXX] |
-| C      | SMR     | Store a value in a register to memory at an address stored in another register | `SMR Rd, Rs1` | No | [Rd X 01100] [XX Rs1 XXXX] |
+| 9      | -       | Not used | | | |
+| A      | -       | Not used | | |  |
+| B      | -       | Not used | | |  |
+| C      | -       | Not used | | |  |
 | D      | OUT immediate | Prints an immediate value to the display<br>(can print the int value as is or the ASCII character) | `OUT #Imm, A/I` | No | [XX A/I 01101] [8-bit immediate] |
 | E      | PUSH    | Store a value in a register to the stack and increment stack pointer | `PUSH Rs1` | No | [XXX 01110] [XX Rs1 XXXX] |
 | F      | POP     | Decrement stack pointer and retrieve value from the stack to a register | `POP Rd` | No| [Rd X 01111] [XXXX XXXX] |
 | 10     | JSR     | Jump to subroutine (store next program address on the stack)         | `JSR #Imm` | No | [XXX 10000] [8-bit immediate] |
 | 11     | RTS     | Return from subroutine (load PC with return address on the stack)    | `RTS`      | No | [XXX 10001] [XXXX XXXX] |
 | 12     | TEST    | Use ALU to modify values in two input registers<br>but doesn't save output<br>(used to update flags) | `COMP Rs1, Rs2` | Yes | [XXX 10010] [Rs2 Rs1 Function select] |
-| 13     | TEST immediate | Use ALU to modify values in an input register and <br>immediate but doesn't save output<br>(used to updated flags) | `COMP Rs1, #Imm` or `TST Rs1` | Yes | [XXX 10011] [4-bit immediate Function select] |
+| 13     | TEST immediate | Use ALU to modify values in an input register and <br>immediate but doesn't save output<br>(used to updated flags) | `COMP Rs1, #Imm` or `TST Rs1` | Yes | [XXX 10011] [4-bit immediate Function select] | 
+| 14-15  | LDW    | Load a byte from an address pointer plus a signed offset (Opcode 14: PC, SP; Opcode 15: DP, BP) |`LDW Rd, %DP, #Offset` | No | [Rd ARSrc[1] 1010  ARsrc[0]][Signed Offset] |
+| 16-17  | SDW    | Store a byte to an address pointer plus a signed offset (Opcode 16: PC, SP; Opcode 17: DP, BP) | `SDW Rs, %DP, #Offset` | No | [Rs ARSrc[1] 1011  ARsrc[0]][Signed Offset] |
+| 18-19 | MAA     | Copy Address pointer to another address pointer plus a signed offset (Opcode 18: Source PC, SP; Opcode 19: Source DP, BP) | `MAA %DP, %BP, #Offset` | No | [ARDest ARSrc[1] 1100 ARsrc[0] ][Signed Offset] |
